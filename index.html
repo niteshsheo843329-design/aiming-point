@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aiming Point Coaching Center (गैबंधी) — बिहार बोर्ड कक्षा 10वीं</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==================== DESIGN TOKENS ==================== */
+    :root {
+      --navy-dark: #0B1F3A;
+      --navy-mid: #132E54;
+      --navy-light: #1E40AF;
+      --gold: #D4AF37;
+      --gold-light: #F3D06B;
+      --gold-soft: #FEF9E7;
+      --emerald: #10B981;
+      --emerald-dark: #059669;
+      --emerald-soft: #ECFDF5;
+      --red: #EF4444;
+      --red-dark: #DC2626;
+      --red-soft: #FEF2F2;
+      --white: #FFFFFF;
+      --bg-page: #F1F5F9;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(11, 31, 58, 0.06);
+      --shadow-md: 0 6px 20px rgba(11, 31, 58, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ==================== HEADER ==================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: var(--white);
+      border-bottom: 2.5px solid var(--gold);
+      box-shadow: 0 4px 16px rgba(11, 31, 58, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.4);
+    }
+
+    .brand-info { min-width: 0; }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--gold-light);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: #CBD5E1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .sync-pill.live {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6EE7B7;
+      border: 1px solid rgba(110, 231, 183, 0.45);
+    }
+
+    .sync-pill.local {
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold-light);
+      border: 1px solid rgba(243, 208, 107, 0.45);
+    }
+
+    .teacher-header-btn {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.35);
+    }
+
+    .teacher-header-btn:active { transform: scale(0.96); }
+
+    @media (max-width: 520px) {
+      .sync-pill { display: none; }
+      .brand-title { font-size: 0.92rem; }
+    }
+
+    .mobile-sync-strip {
+      display: none;
+      background: #08172B;
+      padding: 4px 14px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 520px) {
+      .mobile-sync-strip { display: block; }
+    }
+
+    /* ==================== MAIN LAYOUT ==================== */
+    .main-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-pad { padding: 16px; }
+
+    /* ==================== HERO & STATS ==================== */
+    .hero-card {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 70%, #1D4ED8 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .hero-title { font-size: 1.12rem; font-weight: 800; line-height: 1.35; }
+    .hero-desc { font-size: 0.8rem; color: #DBEAFE; margin-top: 4px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-val { font-size: 1.45rem; font-weight: 800; color: var(--navy-dark); line-height: 1.1; }
+    .stat-val.emerald { color: var(--emerald-dark); }
+    .stat-val.gold { color: #B45309; }
+    .stat-lbl { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin-top: 4px; }
+
+    /* ==================== NOTICE BOARD ==================== */
+    .notice-head {
+      background: linear-gradient(90deg, var(--gold-soft) 0%, #FEF3C7 100%);
+      padding: 11px 16px;
+      border-bottom: 1px solid #FDE68A;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .notice-head h2 { font-size: 0.9rem; font-weight: 800; color: #92400E; }
+
+    .notice-list { max-height: 240px; overflow-y: auto; }
+    .notice-row { padding: 12px 16px; border-bottom: 1px solid #F1F5F9; }
+    .notice-row:last-child { border-bottom: none; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .badge-red { background: var(--red-soft); color: var(--red-dark); }
+    .badge-gold { background: #FEF3C7; color: #92400E; }
+    .badge-blue { background: #DBEAFE; color: var(--navy-light); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald-dark); }
+
+    /* ==================== SUBJECT CARDS ==================== */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .subjects-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .subjects-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .sub-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sub-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sub-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy-mid));
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .sub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* ==================== BUTTONS & FORMS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 7px 11px; font-size: 0.75rem; border-radius: 9px; }
+
+    .btn-navy { background: linear-gradient(135deg, var(--navy-dark), var(--navy-mid)); color: var(--white); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy-dark); }
+    .btn-emerald { background: linear-gradient(135deg, var(--emerald), var(--emerald-dark)); color: var(--white); }
+    .btn-red { background: var(--red-soft); color: var(--red-dark); }
+    .btn-outline { background: var(--white); color: var(--navy-dark); border: 1.5px solid #CBD5E1; }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-label { font-size: 0.78rem; font-weight: 700; color: #334155; }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      background: var(--white);
+      outline: none;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--navy-light); }
+
+    .phone-wrap {
+      display: flex;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .phone-wrap:focus-within { border-color: var(--emerald); }
+
+    .phone-code {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 10px 12px;
+      border-right: 1.5px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+    }
+
+    .phone-wrap input {
+      border: none;
+      outline: none;
+      width: 100%;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ==================== PRACTICE MODE ==================== */
+    .practice-opt {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--white);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .practice-opt.correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: #065F46;
+    }
+
+    .practice-opt.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #991B1B;
+    }
+
+    /* ==================== OMR TEST INTERFACE ==================== */
+    .omr-bar {
+      position: sticky;
+      top: 66px;
+      z-index: 30;
+      background: var(--white);
+      border: 1.5px solid var(--navy-mid);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .timer-badge {
+      background: var(--red-soft);
+      color: var(--red-dark);
+      border: 1px solid #FECACA;
+      font-family: monospace;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .omr-opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--white);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .omr-bubble {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 2px solid var(--navy-dark);
+      color: var(--navy-dark);
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .omr-bubble.filled {
+      background: var(--navy-dark);
+      color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(11, 31, 58, 0.2);
+      transform: scale(1.06);
+    }
+
+    .wa-card {
+      background: var(--emerald-soft);
+      border: 2px solid var(--emerald);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auto-wa-strip {
+      background: var(--emerald-dark);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .score-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .score-tile {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    /* ==================== PILLS & BOTTOM NAV ==================== */
+    .pills-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .pill-btn {
+      border: 1.5px solid #CBD5E1;
+      background: var(--white);
+      color: #475569;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--navy-dark);
+      border-color: var(--navy-dark);
+      color: var(--gold-light);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--white);
+      border-top: 1.5px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(11, 31, 58, 0.08);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 66px;
+    }
+
+    .bnav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bnav-btn .bicon { font-size: 1.22rem; line-height: 1; }
+    .bnav-btn.active {
+      color: var(--navy-dark);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.14) 0%, transparent 100%);
+      border-top: 2.5px solid var(--gold);
+    }
+
+    /* ==================== MODALS & TEACHER PANEL ==================== */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(11, 31, 58, 0.68);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 400px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .teacher-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .teacher-header {
+      background: var(--navy-dark);
+      color: var(--white);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2.5px solid var(--gold);
+    }
+
+    .teacher-tabs {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .ttab-btn {
+      border: none;
+      background: #F1F5F9;
+      color: #475569;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .ttab-btn.active { background: var(--navy-dark); color: var(--gold-light); }
+
+    .teacher-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ==================== TOAST ==================== */
+    #toast-wrap {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      width: 92%;
+      max-width: 420px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--white);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      pointer-events: auto;
+    }
+
+    .toast-info { background: var(--navy-dark); }
+    .toast-success { background: var(--emerald-dark); }
+    .toast-warning { background: #B45309; }
+    .toast-error { background: var(--red-dark); }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notifications -->
+  <div id="toast-wrap"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-left">
+        <div class="brand-badge">AP</div>
+        <div class="brand-info">
+          <div class="brand-title">AIMING POINT</div>
+          <div class="brand-sub">कोचिंग सेंटर, गैबंधी • बिहार बोर्ड (कक्षा 10वीं)</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="sync-pill-desktop" class="sync-pill local">● कनेक्ट हो रहा है...</span>
+        <button onclick="openTeacherAccess()" class="teacher-header-btn">🔒 टीचर पैनल</button>
+      </div>
+    </div>
+    <div id="sync-pill-mobile" class="mobile-sync-strip" style="color:var(--gold-light);">● कनेक्ट हो रहा है...</div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+
+    <!-- ==================== 1. HOME TAB ==================== -->
+    <section id="tab-home" class="stack">
+      <div class="hero-card">
+        <div>
+          <span class="hero-pill">🎯 लक्ष्य हमारा, सफलता आपकी</span>
+          <h1 class="hero-title">बिहार बोर्ड कक्षा 10वीं ऑनलाइन प्रैक्टिस एवं OMR टेस्ट</h1>
+          <p class="hero-desc">असली OMR शीट पर टेस्ट दें, तुरंत WhatsApp पर रिजल्ट पाएँ और लाइव टॉपर लिस्ट में अपना स्थान देखें।</p>
+        </div>
+        <button onclick="switchTab('omr')" class="btn btn-gold" style="flex-shrink:0;">📝 OMR टेस्ट शुरू करें →</button>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="stat-q">0</div>
+          <div class="stat-lbl">कुल प्रश्न</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val emerald" id="stat-n">0</div>
+          <div class="stat-lbl">PDF नोट्स</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val gold" id="stat-r">0</div>
+          <div class="stat-lbl">कुल टेस्ट</div>
+        </div>
+      </div>
+
+      <!-- Live Notice Board -->
+      <div class="card">
+        <div class="notice-head">
+          <h2>📢 सूचना पट्ट (Live Notice Board)</h2>
+          <span id="notice-count" class="badge badge-gold">0 सूचना</span>
+        </div>
+        <div id="home-notices" class="notice-list"></div>
+      </div>
+
+      <!-- 5 Subject Cards -->
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <h2 style="font-size:0.95rem;font-weight:800;color:var(--navy-dark);">📚 बिहार बोर्ड कक्षा 10वीं विषय</h2>
+          <span style="font-size:0.74rem;color:var(--text-muted);">SCERT / BSEB</span>
+        </div>
+        <div id="home-subjects" class="subjects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PRACTICE TAB ==================== -->
+    <section id="tab-practice" class="stack hidden">
+      <div class="card card-pad stack">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h2 style="font-size:1.02rem;font-weight:800;color:var(--navy-dark);">📖 अध्याय-वार MCQ प्रैक्टिस</h2>
+            <p style="font-size:0.76rem;color:var(--text-muted);">सही विकल्प चुनें और तुरंत उत्तर की जाँच करें।</p>
+          </div>
+          <span id="practice-score-pill" class="badge badge-emerald" style="font-size:0.78rem;padding:5px 10px;">स्कोर: 0 / 0</span>
+        </div>
+        <div class="grid-2">
+          <select id="prac-subject" class="form-select" onchange="onPracticeSubjectChange()"></select>
+          <select id="prac-chapter" class="form-select" onchange="renderPracticeQuestions()"></select>
+        </div>
+      </div>
+      <div id="practice-list" class="stack"></div>
+    </section>
+
+    <!-- ==================== 3. OMR TEST TAB ==================== -->
+    <section id="tab-omr" class="stack hidden">
+      <!-- Step 1: Student Registration -->
+      <div id="omr-step-setup" class="card card-pad stack" style="max-width:620px;margin:0 auto;width:100%;">
+        <div style="border-bottom:1px solid var(--border);padding-bottom:10px;">
+          <h2 style="font-size:1.05rem;font-weight:800;color:var(--navy-dark);">📝 बिहार बोर्ड ऑनलाइन OMR टेस्ट</h2>
+          <p style="font-size:0.76rem;color:var(--text-muted);">टेस्ट पूरा होते ही आपका रिजल्ट कार्ड आपके व्हाट्सएप नंबर पर तैयार होगा।</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">छात्र / छात्रा का पूरा नाम <span style="color:var(--red);">*</span></label>
+          <input type="text" id="omr-name" class="form-input" placeholder="उदा. अंकित कुमार" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">व्हाट्सएप नंबर (10 अंकों का) <span style="color:var(--red);">*</span></label>
+          <div class="phone-wrap">
+            <span class="phone-code">+91</span>
+            <input type="tel" inputmode="numeric" maxlength="10" id="omr-phone" placeholder="98XXXXXXXX" />
+          </div>
+          <span style="font-size:0.72rem;color:var(--emerald-dark);font-weight:600;">📲 इसी नंबर पर टेस्ट समाप्त होने के बाद रिजल्ट भेजा जाएगा।</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">विषय चुनें</label>
+            <select id="omr-subject" class="form-select" onchange="onOmrSubjectChange()"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">अध्याय चुनें</label>
+            <select id="omr-chapter" class="form-select"></select>
+          </div>
+        </div>
+
+        <button onclick="startOmrTest()" class="btn btn-navy btn-block">🚀 OMR टेस्ट शुरू करें</button>
+      </div>
+
+      <!-- Step 2: Active OMR Exam -->
+      <div id="omr-step-exam" class="stack hidden" style="max-width:740px;margin:0 auto;width:100%;">
+        <div class="omr-bar">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="min-width:0;">
+              <div id="omr-exam-head" style="font-size:0.86rem;font-weight:800;color:var(--navy-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">OMR टेस्ट</div>
+              <div id="omr-ans-count" style="font-size:0.72rem;color:var(--text-muted);font-weight:600;">हल किए: 0 / 0</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+              <span id="omr-timer" class="timer-badge">00:00</span>
+              <button onclick="askSubmitOmr()" class="btn btn-emerald btn-sm">सबमिट करें</button>
+            </div>
+          </div>
+        </div>
+        <div id="omr-q-container" class="stack"></div>
+        <button onclick="askSubmitOmr()" class="btn btn-emerald btn-block">✅ OMR टेस्ट सबमिट करें और रिजल्ट देखें</button>
+      </div>
+
+      <!-- Step 3: Result Screen -->
+      <div id="omr-step-result" class="stack hidden" style="max-width:680px;margin:0 auto;width:100%;"></div>
+    </section>
+
+    <!-- ==================== 4. PDF NOTES TAB ==================== -->
+    <section id="tab-notes" class="stack hidden">
+      <div>
+        <h2 style="font-size:1.02rem;font-weight:800;color:var(--navy-dark);">📄 PDF नोट्स एवं स्टडी मटेरियल</h2>
+        <p style="font-size:0.76rem;color:var(--text-muted);">शिक्षक द्वारा अपलोड किए गए सभी नोट्स यहाँ देखें व डाउनलोड करें।</p>
+      </div>
+      <div id="notes-pills" class="pills-row"></div>
+      <div id="notes-list" class="grid-2"></div>
+    </section>
+
+    <!-- ==================== 5. LEADERBOARD TAB ==================== -->
+    <section id="tab-results" class="stack hidden" style="max-width:740px;margin:0 auto;width:100%;">
+      <div class="hero-card" style="padding:16px;">
+        <div>
+          <h2 style="font-size:1.02rem;font-weight:800;">🏆 लाइव टॉपर लिस्ट (Leaderboard)</h2>
+          <p style="font-size:0.76rem;color:#DBEAFE;">OMR टेस्ट में सर्वश्रेष्ठ प्रदर्शन करने वाले छात्र</p>
+        </div>
+      </div>
+      <div id="lb-pills" class="pills-row"></div>
+      <div id="lb-list" class="stack"></div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Bottom Navigation (5 Tabs) -->
+  <nav class="bottom-nav">
+    <button onclick="switchTab('home')" id="bnav-home" class="bnav-btn active">
+      <span class="bicon">🏠</span><span>होम</span>
+    </button>
+    <button onclick="switchTab('practice')" id="bnav-practice" class="bnav-btn">
+      <span class="bicon">📖</span><span>प्रैक्टिस</span>
+    </button>
+    <button onclick="switchTab('omr')" id="bnav-omr" class="bnav-btn">
+      <span class="bicon">📝</span><span>OMR टेस्ट</span>
+    </button>
+    <button onclick="switchTab('notes')" id="bnav-notes" class="bnav-btn">
+      <span class="bicon">📄</span><span>PDF नोट्स</span>
+    </button>
+    <button onclick="switchTab('results')" id="bnav-results" class="bnav-btn">
+      <span class="bicon">🏆</span><span>टॉपर लिस्ट</span>
+    </button>
+  </nav>
+
+  <!-- Teacher PIN Modal -->
+  <div id="pin-modal" class="modal-bg hidden">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h3 style="font-size:1rem;font-weight:800;color:var(--navy-dark);">🔒 टीचर पैनल लॉगिन</h3>
+        <button onclick="closePinModal()" style="border:none;background:none;font-size:1.1rem;cursor:pointer;color:var(--text-muted);">✕</button>
+      </div>
+      <p style="font-size:0.78rem;color:var(--text-muted);">नोटिस, प्रश्न, PDF नोट्स अपलोड करने और छात्रों को WhatsApp पर रिजल्ट भेजने के लिए PIN दर्ज करें।</p>
+      <input type="password" inputmode="numeric" maxlength="8" id="pin-input" class="form-input" placeholder="PIN दर्ज करें (डिफ़ॉल्ट: 2026)" style="text-align:center;font-size:1.15rem;font-weight:800;letter-spacing:4px;" />
+      <p id="pin-err" class="hidden" style="font-size:0.76rem;color:var(--red-dark);font-weight:700;text-align:center;">गलत PIN! कृपया सही PIN दर्ज करें।</p>
+      <div style="display:flex;gap:8px;">
+        <button onclick="closePinModal()" class="btn btn-outline" style="flex:1;">रद्द करें</button>
+        <button onclick="verifyPin()" class="btn btn-navy" style="flex:1;">अनलॉक करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Panel Fullscreen -->
+  <div id="teacher-panel" class="teacher-shell hidden">
+    <div class="teacher-header">
+      <div>
+        <div style="font-size:0.95rem;font-weight:800;">टीचर एडमिन पैनल — Aiming Point</div>
+        <div id="t-sync-sub" style="font-size:0.7rem;color:var(--gold-light);">Live Cloud Sync (aiming-point)</div>
+      </div>
+      <button onclick="closeTeacherPanel()" class="btn btn-gold btn-sm">बंद करें ✕</button>
+    </div>
+
+    <div class="teacher-tabs">
+      <button onclick="switchTeacherTab('notices')" id="ttab-notices" class="ttab-btn active">📢 नोटिस</button>
+      <button onclick="switchTeacherTab('questions')" id="ttab-questions" class="ttab-btn">❓ प्रश्न अपलोड</button>
+      <button onclick="switchTeacherTab('notes')" id="ttab-notes" class="ttab-btn">📄 PDF नोट्स</button>
+      <button onclick="switchTeacherTab('results')" id="ttab-results" class="ttab-btn">📲 रिजल्ट & व्हाट्सएप</button>
+      <button onclick="switchTeacherTab('settings')" id="ttab-settings" class="ttab-btn">⚙️ सेटिंग्स</button>
+    </div>
+
+    <div class="teacher-body">
+      <!-- Teacher Tab 1: Notices -->
+      <div id="tpanel-notices" class="stack">
+        <div class="card card-pad stack">
+          <h3 style="font-size:0.92rem;font-weight:800;color:var(--navy-dark);">नया लाइव नोटिस जारी करें</h3>
+          <input type="text" id="t-n-title" class="form-input" placeholder="शीर्षक (उदा. कल सुबह 7 बजे गणित का टेस्ट)" />
+          <textarea id="t-n-msg" rows="3" class="form-textarea" placeholder="पूरा संदेश लिखें..."></textarea>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:700;cursor:pointer;">
+            <input type="checkbox" id="t-n-urgent" style="width:18px;height:18px;accent-color:var(--red);" />
+            🔴 इसे ज़रूरी (Urgent) सूचना के रूप में हाइलाइट करें
+          </label>
+          <button onclick="addNotice()" class="btn btn-emerald btn-block">📢 नोटिस पब्लिश करें</button>
+        </div>
+        <div id="t-notices-list" class="stack"></div>
+      </div>
+
+      <!-- Teacher Tab 2: Questions -->
+      <div id="tpanel-questions" class="stack hidden">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button onclick="setQMode('single')" id="qbtn-single" class="btn btn-navy btn-sm">सिंगल प्रश्न</button>
+          <button onclick="setQMode('bulk')" id="qbtn-bulk" class="btn btn-outline btn-sm">बल्क अपलोड</button>
+        </div>
+
+        <!-- Single Question Form -->
+        <div id="qform-single" class="card card-pad stack">
+          <div class="grid-2">
+            <select id="t-q-sub" class="form-select"></select>
+            <input type="text" id="t-q-chap" class="form-input" placeholder="अध्याय (उदा. पाठ 1: वास्तविक संख्याएँ)" />
+          </div>
+          <textarea id="t-q-text" rows="2" class="form-textarea" placeholder="प्रश्न लिखें..."></textarea>
+          <div class="grid-2">
+            <input type="text" id="t-q-a" class="form-input" placeholder="विकल्प A" />
+            <input type="text" id="t-q-b" class="form-input" placeholder="विकल्प B" />
+            <input type="text" id="t-q-c" class="form-input" placeholder="विकल्प C" />
+            <input type="text" id="t-q-d" class="form-input" placeholder="विकल्प D" />
+          </div>
+          <select id="t-q-ans" class="form-select">
+            <option value="A">सही उत्तर: विकल्प A</option>
+            <option value="B">सही उत्तर: विकल्प B</option>
+            <option value="C">सही उत्तर: विकल्प C</option>
+            <option value="D">सही उत्तर: विकल्प D</option>
+          </select>
+          <button onclick="addSingleQuestion()" class="btn btn-navy btn-block">➕ प्रश्न अपलोड करें</button>
+        </div>
+
+        <!-- Bulk Question Form -->
+        <div id="qform-bulk" class="card card-pad stack hidden">
+          <div class="grid-2">
+            <select id="t-b-sub" class="form-select"></select>
+            <input type="text" id="t-b-chap" class="form-input" placeholder="अध्याय का नाम" />
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+            <span style="font-size:0.74rem;color:var(--text-muted);">फॉर्मेट: <b>प्रश्न | विकल्प A | विकल्प B | विकल्प C | विकल्प D | सही उत्तर(A/B/C/D)</b></span>
+            <button onclick="fillBulkSample()" class="btn btn-outline btn-sm">उदाहरण भरें</button>
+          </div>
+          <textarea id="t-b-text" rows="6" class="form-textarea" oninput="countBulkValid()" placeholder="हर लाइन में एक प्रश्न पेस्ट करें..."></textarea>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span id="bulk-valid-lbl" style="font-size:0.78rem;font-weight:700;color:var(--emerald-dark);">वैध प्रश्न: 0</span>
+            <button onclick="addBulkQuestions()" class="btn btn-emerald btn-sm">सभी अपलोड करें</button>
+          </div>
+        </div>
+
+        <h4 style="font-size:0.86rem;font-weight:800;color:var(--navy-dark);">अपलोड किए गए प्रश्न (Firestore)</h4>
+        <div id="t-questions-list" class="stack"></div>
+      </div>
+
+      <!-- Teacher Tab 3: PDF Notes -->
+      <div id="tpanel-notes" class="stack hidden">
+        <div class="card card-pad stack">
+          <h3 style="font-size:0.92rem;font-weight:800;color:var(--navy-dark);">नया PDF नोट्स जोड़ें</h3>
+          <div class="grid-2">
+            <select id="t-nt-sub" class="form-select"></select>
+            <input type="text" id="t-nt-chap" class="form-input" placeholder="अध्याय (उदा. पाठ 1)" />
+          </div>
+          <input type="text" id="t-nt-title" class="form-input" placeholder="नोट्स का शीर्षक (उदा. VVI ऑब्जेक्टिव PDF)" />
+          <input type="url" id="t-nt-url" class="form-input" placeholder="PDF / Google Drive लिंक (https://...)" />
+          <button onclick="addNote()" class="btn btn-emerald btn-block">📄 PDF नोट्स अपलोड करें</button>
+        </div>
+        <div id="t-notes-list" class="stack"></div>
+      </div>
+
+      <!-- Teacher Tab 4: Results & WhatsApp -->
+      <div id="tpanel-results" class="stack hidden">
+        <div class="card card-pad stack">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <h3 style="font-size:0.92rem;font-weight:800;color:var(--navy-dark);">छात्रों के रिजल्ट और WhatsApp</h3>
+            <span id="t-res-count" class="badge badge-blue">0 रिजल्ट</span>
+          </div>
+          <input type="text" id="t-res-search" class="form-input" oninput="renderTeacherResults()" placeholder="नाम या 10 अंकों के WhatsApp नंबर से खोजें..." />
+        </div>
+        <div id="t-results-list" class="stack"></div>
+      </div>
+
+      <!-- Teacher Tab 5: Settings -->
+      <div id="tpanel-settings" class="stack hidden">
+        <div class="card card-pad stack">
+          <h3 style="font-size:0.95rem;font-weight:800;color:var(--navy-dark);">⚙️ WhatsApp एवं एडमिन सेटिंग्स</h3>
+          <div class="form-group">
+            <label class="form-label">शिक्षक का WhatsApp नंबर (10 अंक)</label>
+            <div class="phone-wrap">
+              <span class="phone-code">+91</span>
+              <input type="tel" inputmode="numeric" maxlength="10" id="set-t-phone" placeholder="98XXXXXXXX" />
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;justify-content:space-between;background:#F8FAFC;padding:12px;border-radius:10px;border:1px solid var(--border);cursor:pointer;">
+            <div>
+              <div style="font-size:0.82rem;font-weight:700;">टेस्ट फिनिश होते ही ऑटो WhatsApp खोलें</div>
+              <div style="font-size:0.72rem;color:var(--text-muted);">3 सेकंड के काउंटडाउन के बाद WhatsApp खुलेगा</div>
+            </div>
+            <input type="checkbox" id="set-auto-wa" style="width:20px;height:20px;accent-color:var(--emerald);" />
+          </label>
+          <div class="form-group">
+            <label class="form-label">कस्टम WhatsApp फुटर संदेश</label>
+            <input type="text" id="set-wa-footer" class="form-input" placeholder="— Aiming Point Coaching Center, गैबंधी" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">टीचर एडमिन PIN</label>
+            <input type="text" inputmode="numeric" maxlength="8" id="set-pin" class="form-input" placeholder="2026" />
+          </div>
+          <button onclick="saveSettings()" class="btn btn-navy btn-block">💾 सेटिंग्स सेव करें</button>
+        </div>
+
+        <!-- Firebase Status Card -->
+        <div class="card card-pad stack">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+            <h3 style="font-size:0.92rem;font-weight:800;color:var(--navy-dark);">☁️ Firebase Live Sync स्थिति</h3>
+            <span id="set-fb-badge" class="badge badge-emerald">Connected: aiming-point</span>
+          </div>
+          <p style="font-size:0.75rem;color:var(--text-muted);">
+            आपका Firebase प्रोजेक्ट <b>aiming-point</b> पहले से स्थायी रूप से जुड़ा हुआ है। यदि कभी नया Firebase JSON बदलना चाहें तो नीचे पेस्ट करें:
+          </p>
+          <textarea id="set-fb-json" rows="4" class="form-textarea" style="font-family:monospace;font-size:0.75rem;" placeholder='वैकल्पिक: नया Firebase Config JSON यहाँ पेस्ट करें...'></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button onclick="saveCustomFirebase()" class="btn btn-emerald" style="flex:1;">नया Config सेव करें</button>
+            <button onclick="resetDefaultFirebase()" class="btn btn-outline">डिफ़ॉल्ट (aiming-point) पर रीसेट करें</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirm-modal" class="modal-bg hidden">
+    <div class="modal-card">
+      <h3 id="cm-title" style="font-size:1rem;font-weight:800;color:var(--navy-dark);">पुष्टि करें</h3>
+      <p id="cm-msg" style="font-size:0.84rem;color:#475569;"></p>
+      <div style="display:flex;gap:8px;">
+        <button onclick="closeConfirm()" class="btn btn-outline" style="flex:1;">नहीं</button>
+        <button id="cm-yes" class="btn btn-navy" style="flex:1;">हाँ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Certificate Canvas -->
+  <canvas id="cert-canvas" width="900" height="620" class="hidden"></canvas>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ==================== PERMANENT EMBEDDED FIREBASE CONFIG ====================
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyB5nkpFRXn5P7DVevPp694tGMVGai4uYmg",
+      authDomain: "aiming-point.firebaseapp.com",
+      projectId: "aiming-point",
+      storageBucket: "aiming-point.firebasestorage.app",
+      messagingSenderId: "832180252835",
+      appId: "1:832180252835:web:bc9b5a471f9d7c1e850f16",
+      measurementId: "G-8ST16RMP6T"
+    };
+
+    const SUBJECTS = [
+      { id: "हिंदी", full: "हिंदी (गोधूलि भाग-2)", icon: "📖" },
+      { id: "संस्कृत", full: "संस्कृत (पीयूषम् भाग-2)", icon: "🕉️" },
+      { id: "गणित", full: "गणित (Mathematics)", icon: "📐" },
+      { id: "विज्ञान", full: "विज्ञान (Science)", icon: "🔬" },
+      { id: "सामाजिक विज्ञान", full: "सामाजिक विज्ञान (Social Science)", icon: "🌍" }
+    ];
+
+    // 25 Verified Bihar Board Class 10th Starter Questions (5 per subject)
+    const STARTER_QUESTIONS = [
+      // हिंदी - पाठ 1: श्रम विभाजन और जाति प्रथा
+      { id: "st_h1", subject: "हिंदी", chapter: "पाठ 1: श्रम विभाजन और जाति प्रथा", question: "'श्रम विभाजन और जाति प्रथा' पाठ के लेखक कौन हैं?", optionA: "नलिन विलोचन शर्मा", optionB: "बाबासाहेब भीमराव अंबेडकर", optionC: "मैक्स मूलर", optionD: "हजारी प्रसाद द्विवेदी", correct: "B", isStarter: true },
+      { id: "st_h2", subject: "हिंदी", chapter: "पाठ 1: श्रम विभाजन और जाति प्रथा", question: "बाबासाहेब भीमराव अंबेडकर का जन्म कब हुआ था?", optionA: "14 अप्रैल 1891", optionB: "14 अप्रैल 1890", optionC: "20 अप्रैल 1891", optionD: "14 मई 1891", correct: "A", isStarter: true },
+      { id: "st_h3", subject: "हिंदी", chapter: "पाठ 1: श्रम विभाजन और जाति प्रथा", question: "भीमराव अंबेडकर का जन्म किस राज्य में हुआ था?", optionA: "बिहार", optionB: "महाराष्ट्र", optionC: "मध्य प्रदेश", optionD: "उत्तर प्रदेश", correct: "C", isStarter: true },
+      { id: "st_h4", subject: "हिंदी", chapter: "पाठ 1: श्रम विभाजन और जाति प्रथा", question: "'श्रम विभाजन और जाति प्रथा' साहित्य की कौन-सी विधा है?", optionA: "कहानी", optionB: "निबंध", optionC: "भाषण", optionD: "साक्षात्कार", correct: "B", isStarter: true },
+      { id: "st_h5", subject: "हिंदी", chapter: "पाठ 1: श्रम विभाजन और जाति प्रथा", question: "'द कास्ट्स इन इंडिया : देयर मैकेनिज्म' किनकी रचना है?", optionA: "भीमराव अंबेडकर", optionB: "रामविलास शर्मा", optionC: "महात्मा गांधी", optionD: "अमरकांत", correct: "A", isStarter: true },
+      // संस्कृत - पाठ 1: मंगलम्
+      { id: "st_s1", subject: "संस्कृत", chapter: "पाठ 1: मंगलम्", question: "'मंगलम्' पाठ में कितने मंत्र संकलित हैं?", optionA: "तीन", optionB: "चार", optionC: "पाँच", optionD: "सात", correct: "C", isStarter: true },
+      { id: "st_s2", subject: "संस्कृत", chapter: "पाठ 1: मंगलम्", question: "'सत्यमेव जयते' किस उपनिषद् का मूल मंत्र है?", optionA: "ईशावास्योपनिषद्", optionB: "मुण्डकोपनिषद्", optionC: "कठोपनिषद्", optionD: "श्वेताश्वतरोपनिषद्", correct: "B", isStarter: true },
+      { id: "st_s3", subject: "संस्कृत", chapter: "पाठ 1: मंगलम्", question: "सत्य का मुँह किस पात्र से ढँका हुआ है?", optionA: "हिरण्मयेन (सोने के) पात्र से", optionB: "रजतमय पात्र से", optionC: "मृण्मय पात्र से", optionD: "ताम्र पात्र से", correct: "A", isStarter: true },
+      { id: "st_s4", subject: "संस्कृत", chapter: "पाठ 1: मंगलम्", question: "अणु से भी छोटा और महान् से भी महान् क्या है?", optionA: "शरीर", optionB: "आत्मा", optionC: "संसार", optionD: "देव", correct: "B", isStarter: true },
+      { id: "st_s5", subject: "संस्कृत", chapter: "पाठ 1: मंगलम्", question: "नदियाँ नाम और रूप को छोड़कर किसमें मिल जाती हैं?", optionA: "तालाब में", optionB: "सरोवर में", optionC: "समुद्र में", optionD: "झील में", correct: "C", isStarter: true },
+      // गणित - पाठ 1: वास्तविक संख्याएँ
+      { id: "st_m1", subject: "गणित", chapter: "पाठ 1: वास्तविक संख्याएँ", question: "निम्नलिखित में कौन-सी संख्या अपरिमेय है?", optionA: "√9", optionB: "√16", optionC: "√3", optionD: "√25", correct: "C", isStarter: true },
+      { id: "st_m2", subject: "गणित", chapter: "पाठ 1: वास्तविक संख्याएँ", question: "दो क्रमिक सम संख्याओं का म.स. (HCF) क्या होता है?", optionA: "1", optionB: "2", optionC: "3", optionD: "4", correct: "B", isStarter: true },
+      { id: "st_m3", subject: "गणित", chapter: "पाठ 1: वास्तविक संख्याएँ", question: "यदि दो संख्याओं का गुणनफल 2166 एवं म.स. (HCF) 19 है, तो ल.स. (LCM) होगा?", optionA: "38", optionB: "57", optionC: "114", optionD: "228", correct: "C", isStarter: true },
+      { id: "st_m4", subject: "गणित", chapter: "पाठ 1: वास्तविक संख्याएँ", question: "सबसे छोटी अभाज्य संख्या और सबसे छोटी भाज्य संख्या का गुणनफल है?", optionA: "6", optionB: "8", optionC: "4", optionD: "10", correct: "B", isStarter: true },
+      { id: "st_m5", subject: "गणित", chapter: "पाठ 1: वास्तविक संख्याएँ", question: "π (पाई) किस प्रकार की संख्या है?", optionA: "परिमेय संख्या", optionB: "अपरिमेय संख्या", optionC: "पूर्णांक संख्या", optionD: "प्राकृत संख्या", correct: "B", isStarter: true },
+      // विज्ञान - पाठ 1: रासायनिक अभिक्रियाएँ एवं समीकरण
+      { id: "st_sc1", subject: "विज्ञान", chapter: "पाठ 1: रासायनिक अभिक्रियाएँ एवं समीकरण", question: "श्वसन किस प्रकार की रासायनिक अभिक्रिया है?", optionA: "ऊष्माक्षेपी", optionB: "ऊष्माशोषी", optionC: "वियोजन", optionD: "द्विविस्थापन", correct: "A", isStarter: true },
+      { id: "st_sc2", subject: "विज्ञान", chapter: "पाठ 1: रासायनिक अभिक्रियाएँ एवं समीकरण", question: "रासायनिक अभिक्रिया में भाग लेने वाले पदार्थ को क्या कहा जाता है?", optionA: "उत्पाद", optionB: "अभिकारक", optionC: "उत्प्रेरक", optionD: "अवक्षेप", correct: "B", isStarter: true },
+      { id: "st_sc3", subject: "विज्ञान", chapter: "पाठ 1: रासायनिक अभिक्रियाएँ एवं समीकरण", question: "संगमरमर (Marble) का रासायनिक सूत्र क्या होता है?", optionA: "CaCO₃", optionB: "Ca(OH)₂", optionC: "CaO", optionD: "MgCO₃", correct: "A", isStarter: true },
+      { id: "st_sc4", subject: "विज्ञान", chapter: "पाठ 1: रासायनिक अभिक्रियाएँ एवं समीकरण", question: "चिप्स की थैली में कौन-सी गैस भरी रहती है?", optionA: "ऑक्सीजन", optionB: "हाइड्रोजन", optionC: "नाइट्रोजन", optionD: "हीलियम", correct: "C", isStarter: true },
+      { id: "st_sc5", subject: "विज्ञान", chapter: "पाठ 1: रासायनिक अभिक्रियाएँ एवं समीकरण", question: "Fe + CuSO₄ → FeSO₄ + Cu किस प्रकार की अभिक्रिया है?", optionA: "संयोजन", optionB: "विस्थापन", optionC: "वियोजन", optionD: "द्विविस्थापन", correct: "B", isStarter: true },
+      // सामाजिक विज्ञान - इतिहास पाठ 1: यूरोप में राष्ट्रवाद
+      { id: "st_ss1", subject: "सामाजिक विज्ञान", chapter: "इतिहास पाठ 1: यूरोप में राष्ट्रवाद", question: "गैरीबाल्डी पेशे से क्या था?", optionA: "सिपाही", optionB: "किसान", optionC: "जमींदार", optionD: "नाविक", correct: "D", isStarter: true },
+      { id: "st_ss2", subject: "सामाजिक विज्ञान", chapter: "इतिहास पाठ 1: यूरोप में राष्ट्रवाद", question: "'यंग इटली' की स्थापना किसने की थी?", optionA: "मेजिनी", optionB: "कावूर", optionC: "गैरीबाल्डी", optionD: "बिस्मार्क", correct: "A", isStarter: true },
+      { id: "st_ss3", subject: "सामाजिक विज्ञान", chapter: "इतिहास पाठ 1: यूरोप में राष्ट्रवाद", question: "काउंट कावूर को विक्टर इमैनुएल ने किस पद पर नियुक्त किया?", optionA: "सेनापति", optionB: "फ्रांस में राजदूत", optionC: "प्रधानमंत्री", optionD: "गृहमंत्री", correct: "C", isStarter: true },
+      { id: "st_ss4", subject: "सामाजिक विज्ञान", chapter: "इतिहास पाठ 1: यूरोप में राष्ट्रवाद", question: "रक्त एवं लौह की नीति का अवलंबन किसने किया था?", optionA: "मेजिनी", optionB: "बिस्मार्क", optionC: "हिटलर", optionD: "विलियम प्रथम", correct: "B", isStarter: true },
+      { id: "st_ss5", subject: "सामाजिक विज्ञान", chapter: "इतिहास पाठ 1: यूरोप में राष्ट्रवाद", question: "फ्रैंकफर्ट की संधि कब हुई थी?", optionA: "1864 ई.", optionB: "1866 ई.", optionC: "1870 ई.", optionD: "1871 ई.", correct: "D", isStarter: true }
+    ];
+
+    const DEFAULT_NOTICE = {
+      id: "default_welcome",
+      title: "Aiming Point Coaching Center (गैबंधी) में स्वागत है!",
+      message: "सभी छात्र रोज़ाना MCQ प्रैक्टिस और ऑनलाइन OMR टेस्ट दें। टेस्ट पूरा होते ही आपका रिजल्ट WhatsApp पर तैयार होगा।",
+      urgent: true,
+      createdAt: Date.now(),
+      isDefault: true
+    };
+
+    // ==================== APP STATE ====================
+    let db = null;
+    let auth = null;
+    let isCloud = false;
+    let activeProjectId = DEFAULT_FIREBASE_CONFIG.projectId;
+    let permWarnShown = false;
+
+    const state = {
+      notices: [DEFAULT_NOTICE],
+      cloudQuestions: [],
+      notes: [],
+      results: [],
+      settings: {
+        adminPin: "2026",
+        teacherPhone: "",
+        autoWa: true,
+        waFooter: "— Aiming Point Coaching Center, गैबंधी"
+      },
+      teacherUnlocked: false,
+      notesFilter: "ALL",
+      lbFilter: "ALL",
+      pracAttempted: {},
+      omrActive: false,
+      omrQuestions: [],
+      omrAnswers: {},
+      omrTimer: null,
+      omrTimeLeft: 0,
+      omrTotalTime: 0,
+      omrMeta: {},
+      lastResult: null,
+      autoWaTimer: null
+    };
+
+    function getAllQuestions() {
+      return [...state.cloudQuestions, ...STARTER_QUESTIONS];
+    }
+
+    // ==================== UTILITIES ====================
+    function showToast(msg, type = 'info') {
+      const wrap = document.getElementById('toast-wrap');
+      const el = document.createElement('div');
+      el.className = `toast toast-${type}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function esc(s) {
+      if (s === null || s === undefined) return '';
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function fmtDate(ts) {
+      if (!ts) return '';
+      return new Date(ts).toLocaleString('hi-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function maskPhone(p) {
+      const d = String(p || '').replace(/\D/g, '');
+      if (d.length < 10) return 'XXXXXXXXXX';
+      return d.slice(0, 2) + 'XXXXXX' + d.slice(-2);
+    }
+
+    function getGrade(pct) {
+      if (pct >= 90) return "A+ (उत्कृष्ट)";
+      if (pct >= 75) return "A (बहुत अच्छा)";
+      if (pct >= 60) return "B (प्रथम श्रेणी)";
+      if (pct >= 40) return "C (उत्तीर्ण)";
+      return "अभ्यास आवश्यक";
+    }
+
+    function buildWaText(r) {
+      const footer = state.settings.waFooter || "— Aiming Point Coaching Center, गैबंधी";
+      return [
+        "🎓 *AIMING POINT COACHING CENTER (गैबंधी)*",
+        "📋 *बिहार बोर्ड कक्षा 10वीं — ऑनलाइन OMR टेस्ट रिजल्ट*",
+        "────────────────────",
+        `👤 *छात्र का नाम:* ${r.name}`,
+        `📱 *व्हाट्सएप नंबर:* +91-${r.phone}`,
+        `📚 *विषय:* ${r.subject}`,
+        `📖 *अध्याय:* ${r.chapter}`,
+        "────────────────────",
+        `✅ *सही उत्तर:* ${r.correct}`,
+        `❌ *गलत उत्तर:* ${r.wrong}`,
+        `⏭️ *छोड़े गए:* ${r.skipped}`,
+        `🏆 *कुल प्राप्तांक:* ${r.score} / ${r.total} (${r.percentage}%)`,
+        `⭐ *ग्रेड:* ${r.grade}`,
+        `📅 *दिनांक:* ${fmtDate(r.createdAt)}`,
+        "────────────────────",
+        "_लक्ष्य हमारा, सफलता आपकी_",
+        footer
+      ].join("\n");
+    }
+
+    function setSyncStatus(connected, label) {
+      isCloud = connected;
+      const dPill = document.getElementById('sync-pill-desktop');
+      const mPill = document.getElementById('sync-pill-mobile');
+      const tSub = document.getElementById('t-sync-sub');
+      const sBadge = document.getElementById('set-fb-badge');
+      if (connected) {
+        dPill.className = 'sync-pill live';
+        dPill.textContent = `● Live Cloud Sync (${activeProjectId})`;
+        mPill.style.color = '#6EE7B7';
+        mPill.textContent = `● Live Cloud Sync (${activeProjectId})`;
+        if (tSub) tSub.textContent = `Live Cloud Sync (${activeProjectId})`;
+        if (sBadge) { sBadge.className = 'badge badge-emerald'; sBadge.textContent = `Connected: ${activeProjectId}`; }
+      } else {
+        dPill.className = 'sync-pill local';
+        dPill.textContent = `● ${label || 'Local Mode'}`;
+        mPill.style.color = 'var(--gold-light)';
+        mPill.textContent = `● ${label || 'Local Mode'}`;
+        if (tSub) tSub.textContent = label || 'Local Mode';
+        if (sBadge) { sBadge.className = 'badge badge-gold'; sBadge.textContent = label || 'Local Mode'; }
+      }
+    }
+
+    // ==================== FIREBASE + LOCAL FALLBACK ====================
+    function loadLocalFallback() {
+      try {
+        const n = JSON.parse(localStorage.getItem('ap_loc_notices') || 'null');
+        const q = JSON.parse(localStorage.getItem('ap_loc_questions') || 'null');
+        const nt = JSON.parse(localStorage.getItem('ap_loc_notes') || 'null');
+        const r = JSON.parse(localStorage.getItem('ap_loc_results') || 'null');
+        const s = JSON.parse(localStorage.getItem('ap_loc_settings') || 'null');
+        if (Array.isArray(n) && n.length) state.notices = n;
+        if (Array.isArray(q)) state.cloudQuestions = q;
+        if (Array.isArray(nt)) state.notes = nt;
+        if (Array.isArray(r)) state.results = r;
+        if (s && typeof s === 'object') state.settings = { ...state.settings, ...s };
+      } catch (_) {}
+      refreshUI();
+    }
+
+    function saveLocal(key, val) {
+      try { localStorage.setItem('ap_loc_' + key, JSON.stringify(val)); } catch (_) {}
+      refreshUI();
+    }
+
+    function handleFirestoreError(err) {
+      setSyncStatus(false, 'Local Mode (Offline/Rules)');
+      if (!permWarnShown && err && (err.code === 'permission-denied' || String(err.message || '').includes('permission'))) {
+        permWarnShown = true;
+        showToast("Firestore Rules की अवधि समाप्त हो गई है। Local Mode चालू है।", "warning");
+      }
+      loadLocalFallback();
+    }
+
+    async function initFirebase() {
+      let cfg = DEFAULT_FIREBASE_CONFIG;
+      try {
+        const custom = localStorage.getItem('ap_custom_firebase_config');
+        if (custom) {
+          const parsed = JSON.parse(custom);
+          if (parsed && parsed.apiKey && parsed.projectId) cfg = parsed;
+        }
+      } catch (_) {}
+      activeProjectId = cfg.projectId || 'aiming-point';
+
+      try {
+        const app = initializeApp(cfg);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        await signInAnonymously(auth);
+        setSyncStatus(true);
+
+        onSnapshot(doc(db, 'ap_settings', 'main'), (snap) => {
+          if (snap.exists()) {
+            state.settings = { ...state.settings, ...snap.data() };
+            if (state.teacherUnlocked) fillSettingsForm();
+          }
+        }, handleFirestoreError);
+
+        onSnapshot(collection(db, 'ap_notices'), (snap) => {
+          const arr = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          state.notices = arr.length ? arr : [DEFAULT_NOTICE];
+          refreshUI();
+        }, handleFirestoreError);
+
+        onSnapshot(collection(db, 'ap_questions'), (snap) => {
+          state.cloudQuestions = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          refreshUI();
+        }, handleFirestoreError);
+
+        onSnapshot(collection(db, 'ap_notes'), (snap) => {
+          state.notes = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          refreshUI();
+        }, handleFirestoreError);
+
+        onSnapshot(collection(db, 'ap_results'), (snap) => {
+          state.results = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          refreshUI();
+        }, handleFirestoreError);
+      } catch (_) {
+        setSyncStatus(false, 'Local Mode');
+        loadLocalFallback();
+      }
+    }
+
+    async function dbAdd(col, data) {
+      if (isCloud && db) {
+        try {
+          await addDoc(collection(db, col), data);
+          return;
+        } catch (e) {
+          handleFirestoreError(e);
+        }
+      }
+      const item = { id: 'loc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), ...data };
+      if (col === 'ap_notices') { state.notices = [item, ...state.notices.filter(x => !x.isDefault)]; saveLocal('notices', state.notices); }
+      if (col === 'ap_questions') { state.cloudQuestions.unshift(item); saveLocal('questions', state.cloudQuestions); }
+      if (col === 'ap_notes') { state.notes.unshift(item); saveLocal('notes', state.notes); }
+      if (col === 'ap_results') { state.results.unshift(item); saveLocal('results', state.results); }
+    }
+
+    async function dbUpdate(col, id, patch) {
+      if (isCloud && db) {
+        try {
+          await updateDoc(doc(db, col, id), patch);
+          return;
+        } catch (e) {
+          handleFirestoreError(e);
+        }
+      }
+      if (col === 'ap_results') {
+        const i = state.results.findIndex(x => x.id === id);
+        if (i !== -1) { state.results[i] = { ...state.results[i], ...patch }; saveLocal('results', state.results); }
+      }
+    }
+
+    async function dbDelete(col, id) {
+      if (isCloud && db) {
+        try {
+          await deleteDoc(doc(db, col, id));
+          return;
+        } catch (e) {
+          handleFirestoreError(e);
+        }
+      }
+      if (col === 'ap_notices') { state.notices = state.notices.filter(x => x.id !== id); if (!state.notices.length) state.notices = [DEFAULT_NOTICE]; saveLocal('notices', state.notices); }
+      if (col === 'ap_questions') { state.cloudQuestions = state.cloudQuestions.filter(x => x.id !== id); saveLocal('questions', state.cloudQuestions); }
+      if (col === 'ap_notes') { state.notes = state.notes.filter(x => x.id !== id); saveLocal('notes', state.notes); }
+      if (col === 'ap_results') { state.results = state.results.filter(x => x.id !== id); saveLocal('results', state.results); }
+    }
+
+    // ==================== UI REFRESH ====================
+    function refreshUI() {
+      const allQ = getAllQuestions();
+      document.getElementById('stat-q').textContent = allQ.length;
+      document.getElementById('stat-n').textContent = state.notes.length;
+      document.getElementById('stat-r').textContent = state.results.length;
+
+      renderHomeNotices();
+      renderHomeSubjects();
+      onPracticeSubjectChange();
+      if (!state.omrActive) onOmrSubjectChange();
+      renderNotes();
+      renderLeaderboard();
+
+      if (state.teacherUnlocked) {
+        renderTeacherNotices();
+        renderTeacherQuestions();
+        renderTeacherNotes();
+        renderTeacherResults();
+      }
+    }
+
+    // ==================== NAVIGATION ====================
+    window.switchTab = function(tab) {
+      clearInterval(state.autoWaTimer);
+      ['home', 'practice', 'omr', 'notes', 'results'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`bnav-${t}`).classList.toggle('active', t === tab);
+      });
+      if (tab === 'notes') { renderNotesPills(); renderNotes(); }
+      if (tab === 'results') { renderLbPills(); renderLeaderboard(); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // ==================== 1. HOME ====================
+    function renderHomeNotices() {
+      document.getElementById('notice-count').textContent = `${state.notices.length} सूचना`;
+      document.getElementById('home-notices').innerHTML = state.notices.slice(0, 8).map(n => `
+        <div class="notice-row">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="badge ${n.urgent ? 'badge-red' : 'badge-blue'}">${n.urgent ? '🔴 ज़रूरी' : '🔵 सूचना'}</span>
+              <span style="font-size:0.86rem;font-weight:700;">${esc(n.title)}</span>
+            </div>
+            <span style="font-size:0.68rem;color:var(--text-muted);white-space:nowrap;">${fmtDate(n.createdAt)}</span>
+          </div>
+          <p style="font-size:0.8rem;color:#475569;margin-top:4px;">${esc(n.message)}</p>
+        </div>`).join('');
+    }
+
+    function renderHomeSubjects() {
+      const allQ = getAllQuestions();
+      document.getElementById('home-subjects').innerHTML = SUBJECTS.map(s => {
+        const subQ = allQ.filter(q => q.subject === s.id);
+        const chCount = new Set(subQ.map(q => q.chapter)).size;
+        return `
+          <div class="sub-card">
+            <div class="sub-top">
+              <div class="sub-icon">${s.icon}</div>
+              <div style="min-width:0;">
+                <div style="font-size:0.92rem;font-weight:800;color:var(--navy-dark);">${s.id}</div>
+                <div style="font-size:0.72rem;color:var(--text-muted);">${chCount} अध्याय • ${subQ.length} प्रश्न</div>
+              </div>
+            </div>
+            <div class="sub-actions">
+              <button onclick="quickLaunch('practice','${s.id}')" class="btn btn-outline btn-sm">📖 प्रैक्टिस</button>
+              <button onclick="quickLaunch('omr','${s.id}')" class="btn btn-navy btn-sm">📝 OMR टेस्ट</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    window.quickLaunch = function(mode, subId) {
+      if (mode === 'practice') {
+        switchTab('practice');
+        document.getElementById('prac-subject').value = subId;
+        onPracticeSubjectChange();
+      } else {
+        switchTab('omr');
+        resetOmr();
+        document.getElementById('omr-subject').value = subId;
+        onOmrSubjectChange();
+      }
+    };
+
+    // ==================== 2. PRACTICE MODE ====================
+    window.onPracticeSubjectChange = function() {
+      const sub = document.getElementById('prac-subject').value;
+      const chEl = document.getElementById('prac-chapter');
+      const prev = chEl.value;
+      const chaps = [...new Set(getAllQuestions().filter(q => q.subject === sub).map(q => q.chapter).filter(Boolean))];
+      chEl.innerHTML = '<option value="ALL">सभी अध्याय</option>' + chaps.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      if (chaps.includes(prev)) chEl.value = prev;
+      renderPracticeQuestions();
+    };
+
+    window.renderPracticeQuestions = function() {
+      const sub = document.getElementById('prac-subject').value;
+      const ch = document.getElementById('prac-chapter').value;
+      const list = getAllQuestions().filter(q => q.subject === sub && (ch === 'ALL' || q.chapter === ch));
+      updatePracticeScore();
+
+      if (!list.length) {
+        document.getElementById('practice-list').innerHTML = `<div class="card card-pad" style="text-align:center;color:var(--text-muted);font-size:0.84rem;">इस अध्याय में अभी कोई प्रश्न नहीं है।</div>`;
+        return;
+      }
+
+      document.getElementById('practice-list').innerHTML = list.map((q, idx) => {
+        const chosen = state.pracAttempted[q.id];
+        const opts = [{ k: 'A', t: q.optionA }, { k: 'B', t: q.optionB }, { k: 'C', t: q.optionC }, { k: 'D', t: q.optionD }];
+        return `
+          <div class="card card-pad stack" style="gap:10px;">
+            <div style="font-size:0.72rem;font-weight:700;color:var(--navy-light);">${esc(q.chapter)}</div>
+            <div style="font-size:0.94rem;font-weight:800;color:var(--navy-dark);">Q${idx + 1}. ${esc(q.question)}</div>
+            <div class="grid-2">
+              ${opts.map(o => {
+                let cls = '';
+                if (chosen) {
+                  if (o.k === q.correct) cls = 'correct';
+                  else if (o.k === chosen) cls = 'wrong';
+                }
+                return `<button class="practice-opt ${cls}" onclick="pickPracticeOpt('${q.id}','${o.k}','${q.correct}')"><b>${o.k}.</b> <span>${esc(o.t)}</span></button>`;
+              }).join('')}
+            </div>
+            ${chosen ? `<div style="font-size:0.78rem;font-weight:700;color:${chosen === q.correct ? 'var(--emerald-dark)' : 'var(--red-dark)'};">${chosen === q.correct ? '✅ बिल्कुल सही उत्तर!' : `❌ गलत! सही उत्तर: विकल्प ${q.correct}`}</div>` : ''}
+          </div>`;
+      }).join('');
+    };
+
+    window.pickPracticeOpt = function(qId, chosen, correct) {
+      if (state.pracAttempted[qId]) return;
+      state.pracAttempted[qId] = chosen;
+      renderPracticeQuestions();
+    };
+
+    function updatePracticeScore() {
+      const allQ = getAllQuestions();
+      let att = 0, right = 0;
+      for (const [id, ch] of Object.entries(state.pracAttempted)) {
+        const q = allQ.find(x => x.id === id);
+        if (q) { att++; if (q.correct === ch) right++; }
+      }
+      document.getElementById('practice-score-pill').textContent = `स्कोर: ${right} / ${att}`;
+    }
+
+    // ==================== 3. OMR TEST + WHATSAPP RESULT ====================
+    window.onOmrSubjectChange = function() {
+      const sub = document.getElementById('omr-subject').value;
+      const chEl = document.getElementById('omr-chapter');
+      const chaps = [...new Set(getAllQuestions().filter(q => q.subject === sub).map(q => q.chapter).filter(Boolean))];
+      chEl.innerHTML = '<option value="ALL">सभी अध्याय (Full Subject)</option>' + chaps.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    };
+
+    window.startOmrTest = function() {
+      const name = document.getElementById('omr-name').value.trim();
+      const phone = document.getElementById('omr-phone').value.trim().replace(/\D/g, '');
+      if (!name) { showToast("कृपया अपना पूरा नाम दर्ज करें!", "warning"); return; }
+      if (!/^[6-9]\d{9}$/.test(phone)) { showToast("कृपया सही 10 अंकों का WhatsApp नंबर दर्ज करें (6-9 से शुरू)!", "error"); return; }
+
+      const sub = document.getElementById('omr-subject').value;
+      const ch = document.getElementById('omr-chapter').value;
+      const qList = getAllQuestions().filter(q => q.subject === sub && (ch === 'ALL' || q.chapter === ch));
+      if (!qList.length) { showToast("इस विषय/अध्याय में अभी कोई प्रश्न नहीं है।", "error"); return; }
+
+      state.omrActive = true;
+      state.omrQuestions = qList;
+      state.omrAnswers = {};
+      state.omrMeta = { name, phone, subject: sub, chapter: ch === 'ALL' ? 'सभी अध्याय' : ch };
+      state.omrTotalTime = qList.length * 60;
+      state.omrTimeLeft = state.omrTotalTime;
+
+      document.getElementById('omr-step-setup').classList.add('hidden');
+      document.getElementById('omr-step-result').classList.add('hidden');
+      document.getElementById('omr-step-exam').classList.remove('hidden');
+      document.getElementById('omr-exam-head').textContent = `${sub} • ${state.omrMeta.chapter}`;
+
+      document.getElementById('omr-q-container').innerHTML = qList.map((q, idx) => {
+        const opts = [{ k: 'A', t: q.optionA }, { k: 'B', t: q.optionB }, { k: 'C', t: q.optionC }, { k: 'D', t: q.optionD }];
+        return `
+          <div class="card card-pad stack" style="gap:10px;">
+            <div style="font-size:0.94rem;font-weight:800;color:var(--navy-dark);">Q${idx + 1}. ${esc(q.question)}</div>
+            <div class="grid-2">
+              ${opts.map(o => `
+                <button class="omr-opt-btn" onclick="markBubble(${idx},'${o.k}')">
+                  <span id="bub-${idx}-${o.k}" class="omr-bubble">${o.k}</span>
+                  <span style="font-size:0.85rem;font-weight:500;">${esc(o.t)}</span>
+                </button>`).join('')}
+            </div>
+          </div>`;
+      }).join('');
+
+      updateOmrCount();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.markBubble = function(idx, key) {
+      state.omrAnswers[idx] = key;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById(`bub-${idx}-${k}`);
+        if (b) b.classList.toggle('filled', k === key);
+      });
+      updateOmrCount();
+    };
+
+    function updateOmrCount() {
+      document.getElementById('omr-ans-count').textContent = `हल किए: ${Object.keys(state.omrAnswers).length} / ${state.omrQuestions.length}`;
+    }
+
+    function startTimer() {
+      clearInterval(state.omrTimer);
+      const paint = () => {
+        const m = Math.floor(state.omrTimeLeft / 60);
+        const s = state.omrTimeLeft % 60;
+        document.getElementById('omr-timer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      };
+      paint();
+      state.omrTimer = setInterval(() => {
+        state.omrTimeLeft--;
+        paint();
+        if (state.omrTimeLeft <= 0) {
+          clearInterval(state.omrTimer);
+          showToast("समय समाप्त! टेस्ट सबमिट हो रहा है।", "warning");
+          finishOmrTest();
+        }
+      }, 1000);
+    }
+
+    window.askSubmitOmr = function() {
+      const ans = Object.keys(state.omrAnswers).length;
+      const tot = state.omrQuestions.length;
+      openConfirm("OMR टेस्ट सबमिट करें?", `कुल प्रश्न: ${tot} | हल किए: ${ans} | छोड़े गए: ${tot - ans}`, finishOmrTest);
+    };
+
+    async function finishOmrTest() {
+      clearInterval(state.omrTimer);
+      state.omrActive = false;
+
+      let correct = 0, wrong = 0, skipped = 0;
+      state.omrQuestions.forEach((q, idx) => {
+        const a = state.omrAnswers[idx];
+        if (!a) skipped++;
+        else if (a === q.correct) correct++;
+        else wrong++;
+      });
+
+      const total = state.omrQuestions.length;
+      const score = correct;
+      const percentage = Math.round((score / total) * 100);
+      const res = {
+        name: state.omrMeta.name,
+        phone: state.omrMeta.phone,
+        subject: state.omrMeta.subject,
+        chapter: state.omrMeta.chapter,
+        score, total, percentage, correct, wrong, skipped,
+        grade: getGrade(percentage),
+        waSent: false,
+        createdAt: Date.now()
+      };
+      state.lastResult = res;
+
+      await dbAdd('ap_results', res);
+      showToast("🎉 रिजल्ट सेव हो गया और टॉपर लिस्ट में जुड़ गया!", "success");
+      renderOmrResult(res);
+    }
+
+    function renderOmrResult(res) {
+      const msg = encodeURIComponent(buildWaText(res));
+      const studentWa = `https://wa.me/91${res.phone}?text=${msg}`;
+      const tPhone = (state.settings.teacherPhone || '').replace(/\D/g, '');
+      const teacherWa = tPhone.length === 10 ? `https://wa.me/91${tPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+      const autoOn = state.settings.autoWa !== false;
+
+      const el = document.getElementById('omr-step-result');
+      el.innerHTML = `
+        ${autoOn ? `
+          <div id="auto-wa-box" class="auto-wa-strip">
+            <span>📲 <span id="wa-cd">3</span> सेकंड में आपका रिजल्ट WhatsApp पर खुल रहा है...</span>
+            <button onclick="stopAutoWa()" class="btn btn-outline btn-sm">रद्द करें</button>
+          </div>` : ''}
+
+        <div class="wa-card">
+          <div style="font-size:0.95rem;font-weight:800;color:var(--emerald-dark);">📲 इंस्टेंट WhatsApp रिजल्ट कार्ड तैयार है!</div>
+          <div style="font-size:0.78rem;color:#065F46;">नंबर: <b>+91-${esc(res.phone)}</b> पर तुरंत रिजल्ट पाएँ या सर को भेजें।</div>
+          <div class="grid-2">
+            <a href="${studentWa}" target="_blank" rel="noopener noreferrer" onclick="stopAutoWa()" class="btn btn-emerald">📲 अपने व्हाट्सएप पर रिजल्ट पाएँ</a>
+            <a href="${teacherWa}" target="_blank" rel="noopener noreferrer" onclick="stopAutoWa()" class="btn btn-navy">👨‍🏫 सर को व्हाट्सएप पर रिजल्ट भेजें</a>
+          </div>
+          <button onclick="downloadCertificate()" class="btn btn-gold btn-block">🏆 PNG सर्टिफिकेट डाउनलोड करें</button>
+        </div>
+
+        <div class="card">
+          <div style="background:linear-gradient(135deg,var(--navy-dark),var(--navy-mid));color:#fff;padding:18px;text-align:center;">
+            <div style="font-size:0.72rem;color:var(--gold-light);font-weight:800;">AIMING POINT COACHING CENTER • गैबंधी</div>
+            <h2 style="font-size:1.15rem;font-weight:800;margin-top:4px;">${esc(res.name)}</h2>
+            <div style="font-size:0.78rem;color:#CBD5E1;">${esc(res.subject)} • ${esc(res.chapter)}</div>
+            <span class="badge badge-gold" style="margin-top:8px;">⭐ ग्रेड: ${esc(res.grade)}</span>
+          </div>
+          <div class="card-pad stack">
+            <div class="score-grid">
+              <div class="score-tile"><div style="font-size:1.15rem;font-weight:800;color:var(--navy-dark);">${res.score}/${res.total}</div><div style="font-size:0.72rem;color:var(--text-muted);">प्राप्तांक (${res.percentage}%)</div></div>
+              <div class="score-tile"><div style="font-size:1.15rem;font-weight:800;color:var(--emerald-dark);">${res.correct}</div><div style="font-size:0.72rem;color:var(--text-muted);">सही उत्तर</div></div>
+              <div class="score-tile"><div style="font-size:1.15rem;font-weight:800;color:var(--red-dark);">${res.wrong}</div><div style="font-size:0.72rem;color:var(--text-muted);">गलत उत्तर</div></div>
+              <div class="score-tile"><div style="font-size:1.15rem;font-weight:800;color:#B45309;">${res.skipped}</div><div style="font-size:0.72rem;color:var(--text-muted);">छोड़े गए</div></div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button onclick="resetOmr()" class="btn btn-navy" style="flex:1;">नया टेस्ट दें</button>
+              <button onclick="switchTab('results')" class="btn btn-gold" style="flex:1;">🏆 टॉपर लिस्ट</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <button onclick="document.getElementById('omr-ans-key').classList.toggle('hidden')" style="width:100%;padding:14px 16px;border:none;background:#fff;display:flex;justify-content:space-between;align-items:center;font-family:inherit;font-weight:800;font-size:0.88rem;color:var(--navy-dark);cursor:pointer;">
+            <span>📋 Answer Key देखें</span>
+            <span class="badge badge-blue">खोलें / बंद करें</span>
+          </button>
+          <div id="omr-ans-key" class="hidden" style="padding:0 16px 16px;display:flex;flex-direction:column;gap:8px;">
+            ${state.omrQuestions.map((q, idx) => {
+              const u = state.omrAnswers[idx];
+              const ok = u === q.correct;
+              return `
+                <div style="padding:10px;border-radius:10px;border:1px solid ${ok ? '#86EFAC' : '#FECACA'};background:${ok ? '#ECFDF5' : '#FEF2F2'};font-size:0.8rem;">
+                  <div style="font-weight:700;">Q${idx + 1}. ${esc(q.question)}</div>
+                  <div style="margin-top:4px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;">
+                    <span style="font-weight:700;color:${ok ? 'var(--emerald-dark)' : 'var(--red-dark)'};">आपका उत्तर: ${u || 'छोड़ा गया'}</span>
+                    <span style="font-weight:700;color:var(--emerald-dark);">सही उत्तर: ${q.correct} (${esc(q['option' + q.correct])})</span>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+
+      document.getElementById('omr-step-exam').classList.add('hidden');
+      el.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      clearInterval(state.autoWaTimer);
+      if (autoOn) {
+        let s = 3;
+        state.autoWaTimer = setInterval(() => {
+          s--;
+          const cd = document.getElementById('wa-cd');
+          if (cd) cd.textContent = s;
+          if (s <= 0) {
+            clearInterval(state.autoWaTimer);
+            const b = document.getElementById('auto-wa-box');
+            if (b) b.classList.add('hidden');
+            window.open(studentWa, '_blank', 'noopener,noreferrer');
+          }
+        }, 1000);
+      }
+    }
+
+    window.stopAutoWa = function() {
+      clearInterval(state.autoWaTimer);
+      const b = document.getElementById('auto-wa-box');
+      if (b) b.classList.add('hidden');
+    };
+
+    window.resetOmr = function() {
+      clearInterval(state.autoWaTimer);
+      document.getElementById('omr-step-result').classList.add('hidden');
+      document.getElementById('omr-step-exam').classList.add('hidden');
+      document.getElementById('omr-step-setup').classList.remove('hidden');
+    };
+
+    window.downloadCertificate = function() {
+      const r = state.lastResult;
+      if (!r) return;
+      const c = document.getElementById('cert-canvas');
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, 900, 620);
+      ctx.strokeStyle = '#0B1F3A';
+      ctx.lineWidth = 14;
+      ctx.strokeRect(14, 14, 872, 592);
+      ctx.strokeStyle = '#D4AF37';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(26, 26, 848, 568);
+
+      ctx.fillStyle = '#0B1F3A';
+      ctx.fillRect(28, 28, 844, 130);
+      ctx.fillStyle = '#F3D06B';
+      ctx.font = 'bold 30px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('AIMING POINT COACHING CENTER (गैबंधी)', 450, 78);
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = 'bold 19px sans-serif';
+      ctx.fillText('बिहार बोर्ड कक्षा 10वीं — ऑनलाइन OMR टेस्ट सर्टिफिकेट', 450, 118);
+
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.fillText(r.name, 450, 215);
+      ctx.fillStyle = '#475569';
+      ctx.font = '20px sans-serif';
+      ctx.fillText(`WhatsApp: +91-${r.phone}  |  विषय: ${r.subject}`, 450, 255);
+      ctx.fillText(`अध्याय: ${r.chapter}`, 450, 290);
+
+      const tiles = [
+        { l: 'प्राप्तांक', v: `${r.score}/${r.total}`, col: '#0B1F3A', bg: '#EFF6FF' },
+        { l: 'प्रतिशत', v: `${r.percentage}%`, col: '#059669', bg: '#ECFDF5' },
+        { l: 'सही / गलत', v: `${r.correct} / ${r.wrong}`, col: '#B45309', bg: '#FEF9E7' },
+        { l: 'ग्रेड', v: r.grade.split(' ')[0], col: '#1E40AF', bg: '#EEF2FF' }
+      ];
+      tiles.forEach((t, i) => {
+        const x = 56 + i * 202;
+        ctx.fillStyle = t.bg;
+        ctx.fillRect(x, 332, 182, 116);
+        ctx.strokeStyle = t.col;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, 332, 182, 116);
+        ctx.fillStyle = t.col;
+        ctx.font = 'bold 30px sans-serif';
+        ctx.fillText(t.v, x + 91, 386);
+        ctx.fillStyle = '#475569';
+        ctx.font = '16px sans-serif';
+        ctx.fillText(t.l, x + 91, 422);
+      });
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '18px sans-serif';
+      ctx.fillText(`दिनांक: ${fmtDate(r.createdAt)}`, 450, 505);
+      ctx.fillStyle = '#D4AF37';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText('लक्ष्य हमारा, सफलता आपकी', 450, 554);
+
+      const a = document.createElement('a');
+      a.download = `AimingPoint_Certificate_${r.name.replace(/\s+/g, '_')}.png`;
+      a.href = c.toDataURL('image/png');
+      a.click();
+      showToast("🏆 PNG सर्टिफिकेट डाउनलोड हो गया!", "success");
+    };
+
+    // ==================== 4. PDF NOTES ====================
+    function renderNotesPills() {
+      const items = [{ id: 'ALL', label: 'सभी विषय' }, ...SUBJECTS.map(s => ({ id: s.id, label: s.id }))];
+      document.getElementById('notes-pills').innerHTML = items.map(p =>
+        `<button class="pill-btn ${state.notesFilter === p.id ? 'active' : ''}" onclick="setNotesFilter('${p.id}')">${p.label}</button>`
+      ).join('');
+    }
+    window.setNotesFilter = function(s) { state.notesFilter = s; renderNotesPills(); renderNotes(); };
+
+    function renderNotes() {
+      const list = state.notesFilter === 'ALL' ? state.notes : state.notes.filter(n => n.subject === state.notesFilter);
+      const box = document.getElementById('notes-list');
+      if (!list.length) {
+        box.innerHTML = `<div class="card card-pad" style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-size:0.84rem;">अभी कोई PDF नोट्स अपलोड नहीं किया गया है।</div>`;
+        return;
+      }
+      box.innerHTML = list.map(n => `
+        <div class="card card-pad" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div style="min-width:0;">
+            <span class="badge badge-blue">${esc(n.subject)}</span>
+            <div style="font-weight:800;font-size:0.9rem;color:var(--navy-dark);margin-top:4px;">${esc(n.title)}</div>
+            <div style="font-size:0.74rem;color:var(--text-muted);">${esc(n.chapter || '')} • ${fmtDate(n.createdAt)}</div>
+          </div>
+          <a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-navy btn-sm" style="flex-shrink:0;">PDF खोलें</a>
+        </div>`).join('');
+    }
+
+    // ==================== 5. LEADERBOARD ====================
+    function renderLbPills() {
+      const items = [{ id: 'ALL', label: 'सभी विषय' }, ...SUBJECTS.map(s => ({ id: s.id, label: s.id }))];
+      document.getElementById('lb-pills').innerHTML = items.map(p =>
+        `<button class="pill-btn ${state.lbFilter === p.id ? 'active' : ''}" onclick="setLbFilter('${p.id}')">${p.label}</button>`
+      ).join('');
+    }
+    window.setLbFilter = function(s) { state.lbFilter = s; renderLbPills(); renderLeaderboard(); };
+
+    function renderLeaderboard() {
+      const list = (state.lbFilter === 'ALL' ? [...state.results] : state.results.filter(r => r.subject === state.lbFilter))
+        .sort((a, b) => (b.percentage - a.percentage) || (b.score - a.score) || ((b.createdAt || 0) - (a.createdAt || 0)));
+      const box = document.getElementById('lb-list');
+      if (!list.length) {
+        box.innerHTML = `<div class="card card-pad" style="text-align:center;color:var(--text-muted);font-size:0.84rem;">अभी कोई रिजल्ट दर्ज नहीं है। पहला OMR टेस्ट दें!</div>`;
+        return;
+      }
+      box.innerHTML = list.slice(0, 30).map((r, i) => {
+        const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`;
+        return `
+          <div class="card card-pad" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <div style="width:36px;height:36px;border-radius:10px;background:#F8FAFC;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">${medal}</div>
+              <div style="min-width:0;">
+                <div style="font-weight:800;font-size:0.9rem;color:var(--navy-dark);">${esc(r.name)}</div>
+                <div style="font-size:0.72rem;color:var(--text-muted);">${esc(r.subject)} • 📱 ${maskPhone(r.phone)}</div>
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-weight:800;font-size:0.9rem;color:var(--navy-dark);">${r.score}/${r.total} (${r.percentage}%)</div>
+              <div style="font-size:0.68rem;color:var(--emerald-dark);font-weight:700;">${esc(r.grade || '')}</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // ==================== 6. TEACHER PANEL ====================
+    window.openTeacherAccess = function() {
+      if (state.teacherUnlocked) {
+        openTeacherPanel();
+      } else {
+        document.getElementById('pin-input').value = '';
+        document.getElementById('pin-err').classList.add('hidden');
+        document.getElementById('pin-modal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('pin-input').focus(), 80);
+      }
+    };
+    window.closePinModal = function() { document.getElementById('pin-modal').classList.add('hidden'); };
+
+    window.verifyPin = function() {
+      const val = document.getElementById('pin-input').value.trim();
+      if (val === (state.settings.adminPin || "2026")) {
+        state.teacherUnlocked = true;
+        closePinModal();
+        openTeacherPanel();
+        showToast("टीचर पैनल अनलॉक हो गया!", "success");
+      } else {
+        document.getElementById('pin-err').classList.remove('hidden');
+      }
+    };
+
+    function openTeacherPanel() {
+      document.getElementById('teacher-panel').classList.remove('hidden');
+      renderTeacherNotices();
+      renderTeacherQuestions();
+      renderTeacherNotes();
+      renderTeacherResults();
+      fillSettingsForm();
+    }
+    window.closeTeacherPanel = function() { document.getElementById('teacher-panel').classList.add('hidden'); };
+
+    window.switchTeacherTab = function(tab) {
+      ['notices', 'questions', 'notes', 'results', 'settings'].forEach(t => {
+        document.getElementById(`tpanel-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`ttab-${t}`).classList.toggle('active', t === tab);
+      });
+    };
+
+    // Notices
+    window.addNotice = async function() {
+      const title = document.getElementById('t-n-title').value.trim();
+      const message = document.getElementById('t-n-msg').value.trim();
+      const urgent = document.getElementById('t-n-urgent').checked;
+      if (!title || !message) { showToast("कृपया शीर्षक और संदेश लिखें।", "warning"); return; }
+      await dbAdd('ap_notices', { title, message, urgent, createdAt: Date.now() });
+      document.getElementById('t-n-title').value = '';
+      document.getElementById('t-n-msg').value = '';
+      document.getElementById('t-n-urgent').checked = false;
+      showToast("📢 लाइव नोटिस पब्लिश हो गया!", "success");
+    };
+
+    function renderTeacherNotices() {
+      const list = state.notices.filter(n => !n.isDefault);
+      document.getElementById('t-notices-list').innerHTML = list.map(n => `
+        <div class="card card-pad" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+          <div>
+            <div style="font-weight:700;font-size:0.84rem;">${n.urgent ? '🔴 ' : ''}${esc(n.title)}</div>
+            <div style="font-size:0.76rem;color:var(--text-muted);">${esc(n.message)}</div>
+          </div>
+          <button onclick="askDelete('ap_notices','${n.id}')" class="btn btn-red btn-sm">हटाएँ</button>
+        </div>`).join('') || `<div class="card card-pad" style="text-align:center;font-size:0.8rem;color:var(--text-muted);">अभी कोई कस्टम नोटिस नहीं है।</div>`;
+    }
+
+    // Questions
+    window.setQMode = function(m) {
+      document.getElementById('qform-single').classList.toggle('hidden', m !== 'single');
+      document.getElementById('qform-bulk').classList.toggle('hidden', m !== 'bulk');
+      document.getElementById('qbtn-single').className = m === 'single' ? 'btn btn-navy btn-sm' : 'btn btn-outline btn-sm';
+      document.getElementById('qbtn-bulk').className = m === 'bulk' ? 'btn btn-navy btn-sm' : 'btn btn-outline btn-sm';
+    };
+
+    window.addSingleQuestion = async function() {
+      const subject = document.getElementById('t-q-sub').value;
+      const chapter = document.getElementById('t-q-chap').value.trim();
+      const question = document.getElementById('t-q-text').value.trim();
+      const optionA = document.getElementById('t-q-a').value.trim();
+      const optionB = document.getElementById('t-q-b').value.trim();
+      const optionC = document.getElementById('t-q-c').value.trim();
+      const optionD = document.getElementById('t-q-d').value.trim();
+      const correct = document.getElementById('t-q-ans').value;
+      if (!chapter || !question || !optionA || !optionB || !optionC || !optionD) {
+        showToast("कृपया अध्याय, प्रश्न और चारों विकल्प भरें।", "warning"); return;
+      }
+      await dbAdd('ap_questions', { subject, chapter, question, optionA, optionB, optionC, optionD, correct, createdAt: Date.now() });
+      ['t-q-text', 't-q-a', 't-q-b', 't-q-c', 't-q-d'].forEach(id => document.getElementById(id).value = '');
+      showToast("❓ प्रश्न लाइव अपलोड हो गया!", "success");
+    };
+
+    window.fillBulkSample = function() {
+      document.getElementById('t-b-chap').value = "पाठ 2: बहुपद";
+      document.getElementById('t-b-text').value =
+        "रैखिक बहुपद का घात कितना होता है? | 0 | 1 | 2 | 3 | B\n" +
+        "द्विघात बहुपद के शून्यकों की अधिकतम संख्या होती है? | 1 | 2 | 3 | 4 | B";
+      countBulkValid();
+    };
+
+    window.countBulkValid = function() {
+      const lines = document.getElementById('t-b-text').value.split('\n').map(l => l.trim()).filter(Boolean);
+      let c = 0;
+      lines.forEach(l => {
+        const p = l.split('|').map(x => x.trim());
+        if (p.length >= 6 && ['A', 'B', 'C', 'D'].includes(p[5].toUpperCase())) c++;
+      });
+      document.getElementById('bulk-valid-lbl').textContent = `वैध प्रश्न: ${c}`;
+    };
+
+    window.addBulkQuestions = async function() {
+      const subject = document.getElementById('t-b-sub').value;
+      const chapter = document.getElementById('t-b-chap').value.trim();
+      const lines = document.getElementById('t-b-text').value.split('\n').map(l => l.trim()).filter(Boolean);
+      if (!chapter || !lines.length) { showToast("कृपया अध्याय और प्रश्न पेस्ट करें।", "warning"); return; }
+      let added = 0;
+      for (const l of lines) {
+        const p = l.split('|').map(x => x.trim());
+        if (p.length >= 6 && ['A', 'B', 'C', 'D'].includes(p[5].toUpperCase())) {
+          await dbAdd('ap_questions', { subject, chapter, question: p[0], optionA: p[1], optionB: p[2], optionC: p[3], optionD: p[4], correct: p[5].toUpperCase(), createdAt: Date.now() });
+          added++;
+        }
+      }
+      if (added) {
+        document.getElementById('t-b-text').value = '';
+        countBulkValid();
+        showToast(`✅ ${added} प्रश्न एक साथ लाइव अपलोड हो गए!`, "success");
+      } else {
+        showToast("सही फॉर्मेट में प्रश्न नहीं मिले।", "error");
+      }
+    };
+
+    function renderTeacherQuestions() {
+      document.getElementById('t-questions-list').innerHTML = state.cloudQuestions.map(q => `
+        <div class="card card-pad" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+          <div>
+            <div style="font-size:0.72rem;font-weight:700;color:var(--navy-light);">${esc(q.subject)} • ${esc(q.chapter)}</div>
+            <div style="font-size:0.84rem;font-weight:700;">${esc(q.question)}</div>
+            <div style="font-size:0.74rem;color:var(--emerald-dark);font-weight:700;">सही उत्तर: ${q.correct}</div>
+          </div>
+          <button onclick="askDelete('ap_questions','${q.id}')" class="btn btn-red btn-sm">हटाएँ</button>
+        </div>`).join('') || `<div class="card card-pad" style="text-align:center;font-size:0.8rem;color:var(--text-muted);">अभी तक कोई नया प्रश्न अपलोड नहीं हुआ है (25 शुरुआती प्रश्न पहले से सक्रिय हैं)।</div>`;
+    }
+
+    // Notes
+    window.addNote = async function() {
+      const subject = document.getElementById('t-nt-sub').value;
+      const chapter = document.getElementById('t-nt-chap').value.trim();
+      const title = document.getElementById('t-nt-title').value.trim();
+      const url = document.getElementById('t-nt-url').value.trim();
+      if (!title || !url) { showToast("कृपया शीर्षक और PDF लिंक दर्ज करें।", "warning"); return; }
+      await dbAdd('ap_notes', { subject, chapter, title, url, createdAt: Date.now() });
+      ['t-nt-chap', 't-nt-title', 't-nt-url'].forEach(id => document.getElementById(id).value = '');
+      showToast("📄 PDF नोट्स लाइव अपलोड हो गया!", "success");
+    };
+
+    function renderTeacherNotes() {
+      document.getElementById('t-notes-list').innerHTML = state.notes.map(n => `
+        <div class="card card-pad" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div style="font-size:0.72rem;font-weight:700;color:var(--navy-light);">${esc(n.subject)}</div>
+            <div style="font-size:0.84rem;font-weight:700;">${esc(n.title)}</div>
+          </div>
+          <button onclick="askDelete('ap_notes','${n.id}')" class="btn btn-red btn-sm">हटाएँ</button>
+        </div>`).join('') || `<div class="card card-pad" style="text-align:center;font-size:0.8rem;color:var(--text-muted);">अभी कोई PDF नोट्स नहीं है।</div>`;
+    }
+
+    // Results & WhatsApp
+    window.renderTeacherResults = function() {
+      const q = (document.getElementById('t-res-search').value || '').toLowerCase().trim();
+      const list = state.results.filter(r => !q || (r.name || '').toLowerCase().includes(q) || (r.phone || '').includes(q));
+      document.getElementById('t-res-count').textContent = `${list.length} रिजल्ट`;
+      document.getElementById('t-results-list').innerHTML = list.map(r => `
+        <div class="card card-pad stack" style="gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="font-weight:800;font-size:0.9rem;">${esc(r.name)}</span>
+                <span class="badge badge-emerald">+91-${esc(r.phone || '')}</span>
+                ${r.waSent ? '<span class="badge badge-emerald">भेजा गया ✅</span>' : '<span class="badge badge-gold">बाकी ⏳</span>'}
+              </div>
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-top:2px;">${esc(r.subject)} • अंक: <b>${r.score}/${r.total} (${r.percentage}%)</b> • ${fmtDate(r.createdAt)}</div>
+            </div>
+            <button onclick="askDelete('ap_results','${r.id}')" class="btn btn-red btn-sm">हटाएँ</button>
+          </div>
+          <button onclick="dispatchWaResult('${r.id}')" class="btn btn-emerald btn-block btn-sm">व्हाट्सएप पर रिजल्ट भेजें 📲 (+91-${esc(r.phone || '')})</button>
+        </div>`).join('') || `<div class="card card-pad" style="text-align:center;font-size:0.8rem;color:var(--text-muted);">कोई रिजल्ट नहीं मिला।</div>`;
+    };
+
+    window.dispatchWaResult = async function(id) {
+      const r = state.results.find(x => x.id === id);
+      if (!r || !r.phone) { showToast("WhatsApp नंबर उपलब्ध नहीं है।", "error"); return; }
+      window.open(`https://wa.me/91${r.phone}?text=${encodeURIComponent(buildWaText(r))}`, '_blank', 'noopener,noreferrer');
+      await dbUpdate('ap_results', id, { waSent: true });
+      showToast("✅ स्टेटस 'भेजा गया' अपडेट हो गया!", "success");
+    };
+
+    // Settings
+    function fillSettingsForm() {
+      document.getElementById('set-t-phone').value = state.settings.teacherPhone || '';
+      document.getElementById('set-auto-wa').checked = state.settings.autoWa !== false;
+      document.getElementById('set-wa-footer').value = state.settings.waFooter || '— Aiming Point Coaching Center, गैबंधी';
+      document.getElementById('set-pin').value = state.settings.adminPin || '2026';
+      try { document.getElementById('set-fb-json').value = localStorage.getItem('ap_custom_firebase_config') || ''; } catch (_) {}
+    }
+
+    window.saveSettings = async function() {
+      const teacherPhone = document.getElementById('set-t-phone').value.trim().replace(/\D/g, '');
+      if (teacherPhone && !/^[6-9]\d{9}$/.test(teacherPhone)) {
+        showToast("शिक्षक का WhatsApp नंबर सही 10 अंकों का होना चाहिए।", "error"); return;
+      }
+      const patch = {
+        teacherPhone,
+        autoWa: document.getElementById('set-auto-wa').checked,
+        waFooter: document.getElementById('set-wa-footer').value.trim() || '— Aiming Point Coaching Center, गैबंधी',
+        adminPin: document.getElementById('set-pin').value.trim() || '2026'
+      };
+      state.settings = { ...state.settings, ...patch };
+      if (isCloud && db) {
+        try { await setDoc(doc(db, 'ap_settings', 'main'), patch, { merge: true }); } catch (e) { handleFirestoreError(e); }
+      }
+      saveLocal('settings', state.settings);
+      showToast("💾 सेटिंग्स सेव हो गईं!", "success");
+    };
+
+    window.saveCustomFirebase = function() {
+      try {
+        const parsed = JSON.parse(document.getElementById('set-fb-json').value.trim());
+        if (!parsed.apiKey || !parsed.projectId) { showToast("सही Firebase JSON डालें।", "error"); return; }
+        localStorage.setItem('ap_custom_firebase_config', JSON.stringify(parsed));
+        showToast("नया Firebase Config सेव हो गया! रीलोड हो रहा है...", "success");
+        setTimeout(() => location.reload(), 800);
+      } catch (_) {
+        showToast("अमान्य JSON फॉर्मेट!", "error");
+      }
+    };
+
+    window.resetDefaultFirebase = function() {
+      try { localStorage.removeItem('ap_custom_firebase_config'); } catch (_) {}
+      showToast("डिफ़ॉल्ट (aiming-point) पर रीसेट हो रहा है...", "info");
+      setTimeout(() => location.reload(), 700);
+    };
+
+    // Confirm Modal
+    let confirmFn = null;
+    function openConfirm(title, msg, fn) {
+      document.getElementById('cm-title').textContent = title;
+      document.getElementById('cm-msg').textContent = msg;
+      confirmFn = fn;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+    window.closeConfirm = function() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmFn = null;
+    };
+    document.getElementById('cm-yes').addEventListener('click', () => {
+      if (confirmFn) confirmFn();
+      window.closeConfirm();
+    });
+
+    window.askDelete = function(col, id) {
+      openConfirm("हटाने की पुष्टि करें", "क्या आप वाकई इसे स्थायी रूप से हटाना चाहते हैं?", async () => {
+        await dbDelete(col, id);
+        showToast("सफलतापूर्वक हटाया गया।", "info");
+      });
+    };
+
+    // ==================== BOOTSTRAP ====================
+    function initDropdowns() {
+      const opts = SUBJECTS.map(s => `<option value="${s.id}">${s.full}</option>`).join('');
+      ['prac-subject', 'omr-subject', 't-q-sub', 't-b-sub', 't-nt-sub'].forEach(id => {
+        document.getElementById(id).innerHTML = opts;
+      });
+    }
+
+    initDropdowns();
+    refreshUI();
+    initFirebase();
+  </script>
+</body>
+</html>
